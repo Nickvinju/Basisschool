@@ -122,6 +122,29 @@ const ONDERWERPEN = [
         procent: Math.round((bekend / totaal) * 100)
       };
     }
+  },
+  {
+    titel: 'Brandaan thema 7',
+    vak: 'Geschiedenis',
+    uitleg: 'Slavernij in de tijd van pruiken en revoluties: begrippen, kennisvragen uit de lesteksten en een oefentoets.',
+    emoji: '⛓️',
+    kleur: '#c92a2a',
+    link: 'brandaan-thema-7/index.html',
+    voortgang() {
+      const d = leesOpslag('brandaanThema7_v1');
+      if (!d) return null;
+      const totaal = 13; // aantal begrippen in brandaan-thema-7/woorden.js
+      const bekend = Object.values(d.bekend || {}).filter(Boolean).length;
+      const beste = (d.toetsen || []).reduce((m, t) => Math.max(m, t.cijfer), 0);
+      return {
+        regels: [
+          `🃏 ${bekend} / ${totaal} begrippen gekend`,
+          beste ? `🏆 Beste cijfer: ${beste.toFixed(1).replace('.', ',')}` : '🏆 Nog geen oefentoets gemaakt',
+          `🔁 ${(d.toetsen || []).length}× de oefentoets gemaakt`
+        ],
+        procent: Math.round((bekend / totaal) * 100)
+      };
+    }
   }
 
   // Voorbeeld voor later (haal de // weg en vul in):

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c92a2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Brandaan thema 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=89f6567e">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div>
+        <a class="home-link" href="../index.html">← Oliver Oefeneiland</a>
+        <h1>⛓️ Brandaan thema 7</h1>
+        <p class="sub">Geschiedenis · tijd van pruiken en revoluties · slavernij</p>
+      </div>
+      <button class="icon-btn" id="soundBtn" title="Geluid aan/uit">🔊</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== HOME ===== -->
+    <section id="home" class="screen">
+      <div class="panel week-panel">
+        <b>Welke les wil je oefenen?</b>
+        <div class="chips" id="weekChips"></div>
+        <small class="muted" id="weekInfo"></small>
+      </div>
+
+      <h2>📚 Leren</h2>
+      <div class="tiles" id="leerTiles"></div>
+
+      <h2>🏆 Toets</h2>
+      <div class="tiles" id="speelTiles"></div>
+
+      <p class="reset-row"><button class="link-btn" id="resetBtn">Alle voortgang wissen</button></p>
+    </section>
+
+    <!-- ===== OEFENING (lijst, flitskaarten, koppelen, toets) ===== -->
+    <section id="oefening" class="screen hidden">
+      <div class="quiz-head">
+        <button class="link-btn" data-home>← terug</button>
+        <span id="oefTitel" class="oef-titel"></span>
+        <span id="oefTeller" class="tag"></span>
+      </div>
+      <div class="progress"><span id="oefBalk"></span></div>
+      <div id="oefBody"></div>
+    </section>
+
+    <!-- ===== UITSLAG ===== -->
+    <section id="uitslag" class="screen hidden">
+      <div class="panel result">
+        <div class="result-emoji" id="resEmoji">🎉</div>
+        <h2 id="resTitel"></h2>
+        <div class="big-stars" id="resSterren"></div>
+        <p id="resTekst"></p>
+        <div class="actions center">
+          <button class="btn" id="resOpnieuw">Nog een keer</button>
+          <button class="btn ghost" data-home>Naar het overzicht</button>
+        </div>
+        <div id="resNakijken"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="woorden.js?v=3cc53dec"></script>
+  <script src="spel.js?v=d7bce631"></script>
+</body>
+</html>
