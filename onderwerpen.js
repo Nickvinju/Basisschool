@@ -11,7 +11,7 @@ const ONDERWERPEN = [
   {
     titel: 'Wereldreis groep 6',
     vak: 'Groep 6 oefenen (Leerling in beeld)',
-    uitleg: 'Begrijpend lezen, spelling, rekenen en klokkijken, met dezelfde soort vragen als in de toets. Verdien vlag-stempels voor je paspoort!',
+    uitleg: 'Begrijpend lezen, spelling, rekenen (ook liters en kilo’s) en klokkijken, met dezelfde soort vragen als in de toets. Verdien vlag-stempels voor je paspoort!',
     emoji: '🌍',
     kleur: '#1f6fb2',
     link: 'wereldreis-groep-6/index.html',
