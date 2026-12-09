@@ -101,6 +101,29 @@ const ONDERWERPEN = [
     }
   },
   {
+    titel: 'Woorden blok 3',
+    vak: 'Taal',
+    uitleg: 'Woordenschat blok 3, les 1 t/m 9: flitskaarten, koppelen, woordclusters, een oefentoets en Woord-invaders.',
+    emoji: '🔠',
+    kleur: '#d6336c',
+    link: 'woorden-blok-3/index.html',
+    voortgang() {
+      const d = leesOpslag('woordenBlok3_v1');
+      if (!d) return null;
+      const totaal = 55; // aantal woorden in woorden-blok-3/woorden.js
+      const bekend = Object.values(d.bekend || {}).filter(Boolean).length;
+      const beste = (d.toetsen || []).reduce((m, t) => Math.max(m, t.cijfer), 0);
+      return {
+        regels: [
+          `🃏 ${bekend} / ${totaal} woorden gekend`,
+          beste ? `🏆 Beste cijfer: ${beste.toFixed(1).replace('.', ',')}` : '🏆 Nog geen oefentoets gemaakt',
+          `👾 Highscore Woord-invaders: ${(d.inv && d.inv.best) || 0}`
+        ],
+        procent: Math.round((bekend / totaal) * 100)
+      };
+    }
+  },
+  {
     titel: 'Naut thema 6',
     vak: 'Natuur & techniek',
     uitleg: 'Begrippen oefenen over sterke constructies: flitskaarten, koppelen, een oefentoets, Woord-invaders en Meteorietenregen.',
