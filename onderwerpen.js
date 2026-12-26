@@ -31,6 +31,30 @@ const ONDERWERPEN = [
     }
   },
   {
+    titel: 'Cito m6 rek',
+    vak: 'Rekenen',
+    uitleg: 'Tien oefentoetsen rekenen op M6-niveau, elk met 30 vragen. Aan het eind kijk je alles na, met uitleg.',
+    emoji: '🧮',
+    kleur: '#0f766e',
+    link: 'cito-m6-rekenen/index.html',
+    voortgang() {
+      const d = leesOpslag('citoM6Rek_v1');
+      if (!d) return null;
+      const totaal = 10; // aantal toetsen in cito-m6-rekenen/vragen.js
+      const klaar = new Set((d.toetsen || []).map(t => t.id)).size;
+      const beste = (d.toetsen || []).reduce((m, t) => Math.max(m, t.cijfer), 0);
+      const bezig = Object.keys(d.bezig || {}).length;
+      return {
+        regels: [
+          `📝 ${klaar} / ${totaal} toetsen gemaakt`,
+          beste ? `🏆 Beste cijfer: ${beste.toFixed(1).replace('.', ',')}` : '🏆 Nog geen toets ingeleverd',
+          ...(bezig ? [`✏️ ${bezig} ${bezig === 1 ? 'toets' : 'toetsen'} nog niet af`] : [])
+        ],
+        procent: Math.round((klaar / totaal) * 100)
+      };
+    }
+  },
+  {
     titel: 'Kapitein van de Polder',
     vak: 'Aardrijkskunde',
     uitleg: 'Meander thema 6: Pas op voor de zee, Nieuw land en de topo van Flevoland en Zeeland.',

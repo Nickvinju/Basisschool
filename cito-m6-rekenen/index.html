@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Cito m6 rek</title>
+  <link rel="stylesheet" href="style.css?v=e9e6f383">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="home-link" href="../index.html">← Oliver Oefeneiland</a>
+      <h1>🧮 Cito m6 rek</h1>
+      <p class="sub">Oefentoetsen rekenen · groep 6 · M6-niveau</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ===== HOME ===== -->
+    <section id="home" class="screen">
+      <div class="panel tip">✏️ <span><b>Pak een kladblaadje erbij.</b> Elke toets heeft 30 vragen. Je ziet aan het eind wat goed was, met uitleg. Stoppen mag: je antwoorden blijven bewaard.</span></div>
+      <div id="lijst"></div>
+      <p class="reset-row"><button class="link-btn" id="resetBtn">Alle voortgang wissen</button></p>
+    </section>
+
+    <!-- ===== TOETS ===== -->
+    <section id="toets" class="screen hidden">
+      <div class="kop"><button class="link-btn" id="stopBtn">← bewaren en stoppen</button><b id="tNaam"></b></div>
+      <nav class="nummers" id="nummers" aria-label="Ga naar vraag"></nav>
+      <article class="panel vel">
+        <h2 id="vNr" tabindex="-1"></h2>
+        <div id="vInhoud"></div>
+        <form id="vAntwoord" autocomplete="off"></form>
+      </article>
+      <div class="acties">
+        <button class="btn ghost" id="vorige">◀ Vorige</button>
+        <button class="btn" id="volgende">Volgende ▶</button>
+      </div>
+      <div class="inleveren"><p id="openTekst" role="status"></p><button class="btn ghost" id="inleverBtn">Toets inleveren</button></div>
+    </section>
+
+    <!-- ===== RESULTAAT ===== -->
+    <section id="resultaat" class="screen hidden">
+      <div class="panel midden">
+        <h2 id="rTitel"></h2>
+        <p class="score" id="rScore"></p>
+        <p id="rTekst"></p>
+        <div class="acties center"><button class="btn" id="rHome">Andere toets kiezen</button><button class="btn ghost" id="rOpnieuw">Deze toets opnieuw</button></div>
+      </div>
+      <h2>Per onderdeel</h2>
+      <div class="panel" id="rDelen"></div>
+      <h2>Nakijken</h2>
+      <label class="filter"><input type="checkbox" id="rAlleen"> Laat alleen de foute vragen zien</label>
+      <ol class="nakijken" id="rLijst"></ol>
+    </section>
+  </main>
+
+  <script src="vragen.js?v=227dc56c"></script>
+  <script src="spel.js?v=4231f545"></script>
+</body>
+</html>
