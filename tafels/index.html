@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b4341f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Tafels</title>
+  <link rel="stylesheet" href="style.css?v=8d47ec1a">
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="home-link" href="../index.html">← Oliver Oefeneiland</a>
+    <h1>✖️ Tafels</h1>
+  </div></header>
+
+  <main class="wrap">
+    <section id="home" class="screen panel midden">
+      <h2>20 tafelsommen door elkaar</h2>
+      <p>De tafels van 1 tot en met 10. Een foute som komt aan het eind terug, net zo lang tot je hem goed hebt. De tijd loopt mee!</p>
+      <button class="btn groot" id="startBtn">Start ▶</button>
+      <div id="record"></div>
+    </section>
+
+    <section id="spel" class="screen hidden">
+      <div class="kop"><button class="link-btn" id="stopBtn">✕ stoppen</button><span id="teller"></span><b id="klok" role="timer" aria-live="off">0:00</b></div>
+      <div class="balk"><i id="balk"></i></div>
+      <div class="panel midden" id="kaart">
+        <p id="fase"></p>
+        <p id="som"><span id="vraag"></span> <span id="antwoord"></span></p>
+        <p id="melding" role="status"></p>
+      </div>
+      <div class="toetsen" id="toetsen"></div>
+    </section>
+
+    <section id="klaar" class="screen hidden">
+      <div class="panel midden">
+        <h2 id="kTitel"></h2>
+        <p class="tijd" id="kTijd"></p>
+        <p id="kTekst"></p>
+        <button class="btn groot" id="opnieuwBtn">Nog 20 sommen ▶</button>
+        <p><button class="link-btn" id="homeBtn">Terug naar het begin</button></p>
+      </div>
+      <div class="panel" id="kFout"></div>
+    </section>
+  </main>
+  <script src="spel.js?v=462be197"></script>
+</body>
+</html>

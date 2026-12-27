@@ -55,6 +55,27 @@ const ONDERWERPEN = [
     }
   },
   {
+    titel: 'Tafels',
+    vak: 'Rekenen',
+    uitleg: 'De tafels van 1 t/m 10 door elkaar: 20 sommen tegen de klok. Foute sommen komen aan het eind terug.',
+    emoji: '✖️',
+    kleur: '#b4341f',
+    link: 'tafels/index.html',
+    voortgang() {
+      const d = leesOpslag('tafels_v1');
+      if (!d || !(d.rondes || []).length) return null;
+      const s = Math.floor(d.record / 1000), laatste = d.rondes[0];
+      return {
+        regels: [
+          `🏆 Snelste tijd: ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`,
+          `✅ Laatste keer: ${laatste.goed} / 20 in één keer goed`,
+          `🔁 ${d.gespeeld}× gespeeld`
+        ],
+        procent: Math.round((laatste.goed / 20) * 100)
+      };
+    }
+  },
+  {
     titel: 'Kapitein van de Polder',
     vak: 'Aardrijkskunde',
     uitleg: 'Meander thema 6: Pas op voor de zee, Nieuw land en de topo van Flevoland en Zeeland.',
